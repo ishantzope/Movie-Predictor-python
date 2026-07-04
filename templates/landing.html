@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineClassify AI - Discover Movie Genres with Machine Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="fade-in">
+    <!-- Animated Orbs background -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-clapperboard logo-icon"></i>
+            <span>CineClassify <span class="accent-text">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">Home</a>
+            <a href="/predict-portal" class="nav-link">Predictor Portal</a>
+            <a href="https://github.com" target="_blank" class="nav-link"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="landing-container">
+        <section class="hero">
+            <div class="badge">Machine Learning & Natural Language Processing</div>
+            <h1>Decode the DNA of <br><span class="gradient-text">Any Movie Genre</span></h1>
+            <p class="subtitle">
+                A dual-mode AI engine utilizing Support Vector Machines (SVM) and Generative AI to dynamically predict and analyze movie genres from plot summaries or titles. Works seamlessly for Hollywood & Bollywood films.
+            </p>
+            <div class="hero-actions">
+                <a href="/predict-portal" class="btn btn-primary">
+                    <span>Enter Predictor Portal</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#showcase" class="btn btn-secondary">
+                    <span>Explore Curated Showcase</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Dynamic Curated Showcase -->
+        <section id="showcase" class="showcase-section">
+            <div class="section-header">
+                <h2>Curated Showcase</h2>
+                <p>Click any of these classic Hollywood and Bollywood posters to analyze their plots instantly</p>
+            </div>
+
+            <div class="poster-grid">
+                <!-- Card 1: Inception -->
+                <div class="poster-card" onclick="analyzeCuratedMovie('Inception')">
+                    <div class="poster-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg" alt="Inception Poster" class="poster-img" onerror="this.src='/static/images/fallback.jpg'">
+                        <div class="poster-overlay">
+                            <span class="industry-tag hollywood">Hollywood</span>
+                            <div class="card-details">
+                                <span class="movie-year">2010</span>
+                                <h3 class="movie-title">Inception</h3>
+                                <p class="movie-tagline">Your mind is the scene of the crime.</p>
+                                <div class="card-genres">
+                                    <span class="mini-tag">Sci-Fi</span>
+                                    <span class="mini-tag">Action</span>
+                                    <span class="mini-tag">Thriller</span>
+                                </div>
+                                <span class="predict-pill"><i class="fa-solid fa-bolt"></i> Analyze Instantly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: 3 Idiots -->
+                <div class="poster-card" onclick="analyzeCuratedMovie('3 Idiots')">
+                    <div class="poster-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg" alt="3 Idiots Poster" class="poster-img" onerror="this.src='/static/images/fallback.jpg'">
+                        <div class="poster-overlay">
+                            <span class="industry-tag bollywood">Bollywood</span>
+                            <div class="card-details">
+                                <span class="movie-year">2009</span>
+                                <h3 class="movie-title">3 Idiots</h3>
+                                <p class="movie-tagline">Chase excellence, and success will follow.</p>
+                                <div class="card-genres">
+                                    <span class="mini-tag">Comedy</span>
+                                    <span class="mini-tag">Drama</span>
+                                    <span class="mini-tag">Family</span>
+                                </div>
+                                <span class="predict-pill"><i class="fa-solid fa-bolt"></i> Analyze Instantly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Interstellar -->
+                <div class="poster-card" onclick="analyzeCuratedMovie('Interstellar')">
+                    <div class="poster-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg" alt="Interstellar Poster" class="poster-img" onerror="this.src='/static/images/fallback.jpg'">
+                        <div class="poster-overlay">
+                            <span class="industry-tag hollywood">Hollywood</span>
+                            <div class="card-details">
+                                <span class="movie-year">2014</span>
+                                <h3 class="movie-title">Interstellar</h3>
+                                <p class="movie-tagline">Mankind was born on Earth. It was never meant to die here.</p>
+                                <div class="card-genres">
+                                    <span class="mini-tag">Sci-Fi</span>
+                                    <span class="mini-tag">Adventure</span>
+                                    <span class="mini-tag">Drama</span>
+                                </div>
+                                <span class="predict-pill"><i class="fa-solid fa-bolt"></i> Analyze Instantly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Sholay -->
+                <div class="poster-card" onclick="analyzeCuratedMovie('Sholay')">
+                    <div class="poster-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/5/52/Sholay-poster.jpg" alt="Sholay Poster" class="poster-img" onerror="this.src='/static/images/fallback.jpg'">
+                        <div class="poster-overlay">
+                            <span class="industry-tag bollywood">Bollywood</span>
+                            <div class="card-details">
+                                <span class="movie-year">1975</span>
+                                <h3 class="movie-title">Sholay</h3>
+                                <p class="movie-tagline">The greatest story ever told... the greatest film ever made.</p>
+                                <div class="card-genres">
+                                    <span class="mini-tag">Action</span>
+                                    <span class="mini-tag">Adventure</span>
+                                    <span class="mini-tag">Drama</span>
+                                </div>
+                                <span class="predict-pill"><i class="fa-solid fa-bolt"></i> Analyze Instantly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: The Dark Knight -->
+                <div class="poster-card" onclick="analyzeCuratedMovie('The Dark Knight')">
+                    <div class="poster-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg" alt="The Dark Knight Poster" class="poster-img" onerror="this.src='/static/images/fallback.jpg'">
+                        <div class="poster-overlay">
+                            <span class="industry-tag hollywood">Hollywood</span>
+                            <div class="card-details">
+                                <span class="movie-year">2008</span>
+                                <h3 class="movie-title">The Dark Knight</h3>
+                                <p class="movie-tagline">Why So Serious?</p>
+                                <div class="card-genres">
+                                    <span class="mini-tag">Action</span>
+                                    <span class="mini-tag">Crime</span>
+                                    <span class="mini-tag">Thriller</span>
+                                </div>
+                                <span class="predict-pill"><i class="fa-solid fa-bolt"></i> Analyze Instantly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Baahubali: The Beginning -->
+                <div class="poster-card" onclick="analyzeCuratedMovie('Baahubali: The Beginning')">
+                    <div class="poster-image-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/5/5f/Baahubali_The_Beginning_poster.jpg" alt="Baahubali Poster" class="poster-img" onerror="this.src='/static/images/fallback.jpg'">
+                        <div class="poster-overlay">
+                            <span class="industry-tag bollywood">Bollywood</span>
+                            <div class="card-details">
+                                <span class="movie-year">2015</span>
+                                <h3 class="movie-title">Baahubali</h3>
+                                <p class="movie-tagline">One man, two kingdoms, a legendary fight.</p>
+                                <div class="card-genres">
+                                    <span class="mini-tag">Fantasy</span>
+                                    <span class="mini-tag">Action</span>
+                                    <span class="mini-tag">Drama</span>
+                                </div>
+                                <span class="predict-pill"><i class="fa-solid fa-bolt"></i> Analyze Instantly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Showcase -->
+        <section class="features-section">
+            <div class="feature-card">
+                <i class="fa-solid fa-brain feature-icon"></i>
+                <h3>Explainable AI (XAI)</h3>
+                <p>Understand your model. See exactly which words in the plot influenced the SVM decision boundary using integrated token weight analysis.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-magnifying-glass feature-icon"></i>
+                <h3>Smart Title Lookup</h3>
+                <p>Type just a title (Hollywood or Bollywood). Our scraper dynamically fetches movie plots, release data, and posters without API keys.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-sliders feature-icon"></i>
+                <h3>Dual Prediction Engines</h3>
+                <p>Toggle between a local scikit-learn SVM classifier (100% offline) and Generative AI (Gemini/HF Zero-Shot) for identifying custom, niche genres.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 CineClassify AI. Built with Flask, Scikit-learn, and Modern CSS. Connect on <a href="https://linkedin.com" target="_blank">LinkedIn</a>.</p>
+    </footer>
+
+    <script>
+        function analyzeCuratedMovie(title) {
+            // Redirect to predictor with query parameter
+            window.location.href = `/predict-portal?auto_search=${encodeURIComponent(title)}`;
+        }
+    </script>
+</body>
+</html>

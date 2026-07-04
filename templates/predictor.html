@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Genre Predictor - CineClassify AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="fade-in">
+    <!-- Animated Orbs background -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='/'">
+            <i class="fa-solid fa-clapperboard logo-icon"></i>
+            <span>CineClassify <span class="accent-text">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/predict-portal" class="nav-link active">Predictor Portal</a>
+            <a href="#" class="nav-link" id="settingsBtn"><i class="fa-solid fa-cog"></i> Settings</a>
+        </div>
+    </header>
+
+    <main class="portal-container">
+        <!-- Input section -->
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Predict Genre</h2>
+                <p>Input a movie title or custom plot and configure classification settings.</p>
+            </div>
+
+            <!-- Configuration Toggles -->
+            <div class="setting-controls">
+                <div class="toggle-group">
+                    <span class="toggle-label"><i class="fa-solid fa-keyboard"></i> Input Type:</span>
+                    <div class="radio-toggle" id="inputTypeToggle">
+                        <button class="toggle-btn active" data-type="title">Movie Title</button>
+                        <button class="toggle-btn" data-type="plot">Plot Summary</button>
+                    </div>
+                </div>
+
+                <div class="toggle-group">
+                    <span class="toggle-label"><i class="fa-solid fa-server"></i> Classifier Engine:</span>
+                    <div class="radio-toggle" id="engineToggle">
+                        <button class="toggle-btn active" data-engine="local">Offline ML (SVM)</button>
+                        <button class="toggle-btn" data-engine="dynamic" id="dynamicEngineBtn">Dynamic AI</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <!-- 1. Title Search Form -->
+            <form id="titleForm" class="input-form">
+                <div class="input-group">
+                    <label for="movieTitleInput">Movie Title</label>
+                    <div class="search-box-wrapper">
+                        <i class="fa-solid fa-search search-box-icon"></i>
+                        <input type="text" id="movieTitleInput" placeholder="e.g., Sholay, Inception, 3 Idiots, Interstellar..." autocomplete="off">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="titleSearchSubmitBtn">
+                    <span>Search & Predict Genre</span>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <!-- 2. Plot Manual Form -->
+            <form id="plotForm" class="input-form hidden">
+                <div class="input-group">
+                    <label for="plotTextArea">Plot Summary</label>
+                    <textarea id="plotTextArea" placeholder="Describe the plot of the movie in details (e.g. 'A group of crew members explore a spaceship...')"></textarea>
+                </div>
+                
+                <!-- Dynamic custom genres input, visible only in Dynamic AI Mode -->
+                <div class="input-group hidden" id="customGenresGroup">
+                    <label for="customGenresInput">Target Genres (Comma Separated)</label>
+                    <input type="text" id="customGenresInput" value="Action, Comedy, Drama, Fantasy, Horror, Romance, Sci-Fi, Thriller">
+                    <span class="input-help">In Dynamic AI mode, you can classify against any custom genres!</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="plotPredictSubmitBtn">
+                    <span>Predict Genre</span>
+                    <i class="fa-solid fa-brain"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Output section -->
+        <section class="results-panel">
+            <div id="welcomePlaceholder" class="placeholder-content">
+                <i class="fa-solid fa-clapperboard placeholder-icon"></i>
+                <h3>Ready to Analyze</h3>
+                <p>Enter a movie title or write a custom plot to see real-time classification, confidence breakdowns, and feature analysis.</p>
+            </div>
+
+            <!-- Loader -->
+            <div id="resultsLoader" class="loader-content hidden">
+                <div class="spinner"></div>
+                <h3 id="loaderText">Retrieving movie data...</h3>
+                <p>Analyzing plot content and calculating decision margins...</p>
+            </div>
+
+            <!-- Real Results Container -->
+            <div id="resultsContent" class="results-content hidden">
+                
+                <!-- Movie Poster Info (Header) -->
+                <div class="movie-info-header hidden" id="movieInfoHeader">
+                    <div class="movie-poster-mini">
+                        <!-- Dynamic img or dynamic stylized gradient card -->
+                        <div id="moviePosterContainer"></div>
+                    </div>
+                    <div class="movie-text-details">
+                        <span class="movie-badge" id="movieIndustryBadge">Hollywood</span>
+                        <h2 id="resultMovieTitle">Movie Title</h2>
+                        <p class="movie-meta"><i class="fa-solid fa-calendar"></i> <span id="resultMovieYear">2026</span></p>
+                    </div>
+                </div>
+
+                <!-- Primary Prediction Card -->
+                <div class="prediction-main-card">
+                    <div class="card-title">PRIMARY CLASSIFICATION</div>
+                    <div class="prediction-genre-display" id="primaryGenre">Sci-Fi</div>
+                    <div class="engine-badge" id="resultEngineBadge">Offline SVM Engine</div>
+                </div>
+
+                <!-- Explainable AI Plot Display (XAI Highlight) -->
+                <div class="xai-card" id="xaiCard">
+                    <div class="card-title">EXPLAINABLE AI (FEATURE HIGHLIGHTING)</div>
+                    <p class="card-subtitle">Glowing words have the highest mathematical weight (TF-IDF * SVM coefficient) contributing to the classification decision.</p>
+                    <div class="xai-plot-text" id="highlightedPlotText">
+                        <!-- Words highlighted dynamically -->
+                    </div>
+                    <div class="xai-word-legend" id="xaiLegend">
+                        <!-- Top words tags -->
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown Chart -->
+                <div class="chart-card">
+                    <div class="card-title">GENRE PROBABILITY DISTRIBUTION</div>
+                    <div class="confidence-bars" id="confidenceBars">
+                        <!-- Dynamic bars -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay hidden" id="settingsModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cog"></i> Settings Panel</h3>
+                <button class="close-modal-btn" id="closeSettingsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="settings-intro">Configure API keys to unlock advanced generative features. These keys are stored locally in your browser's memory and are never uploaded to any remote server except directly to the respective official APIs.</p>
+                
+                <div class="setting-item">
+                    <label for="geminiKeyInput"><i class="fa-solid fa-bolt"></i> Google Gemini API Key (Optional)</label>
+                    <input type="password" id="geminiKeyInput" placeholder="AIzaSy...">
+                    <span class="input-help">Unlocks <strong>Dynamic AI Mode</strong>. You can classify movies against custom genres, receive detailed thematic analysis, and explanations. Get a key from Google AI Studio.</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="tmdbKeyInput"><i class="fa-solid fa-image"></i> TMDB API Key (Optional)</label>
+                    <input type="password" id="tmdbKeyInput" placeholder="Enter TMDB Read Access Token (v4) or API Key (v3)...">
+                    <span class="input-help">Enables retrieval of high-resolution movie poster backdrops and official cast lists directly from TMDB instead of Wikipedia fallbacks.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="resetSettingsBtn">Clear Keys</button>
+                <button class="btn btn-primary" id="saveSettingsBtn">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
